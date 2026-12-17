@@ -1,0 +1,207 @@
+#work article:has(.work-parklah) {
+  grid-column: 1 / -1;
+}
+
+#work .work-parklah {
+  aspect-ratio: 1200 / 630;
+  border: 1px solid var(--line);
+}
+
+#work .work-parklah img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#work .work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 70px) clamp(18px, 2vw, 36px);
+}
+
+#work .work-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+#work .work-image {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.5;
+  border-radius: 12px;
+  container-type: inline-size;
+}
+#work .work-link { font-size: var(--text-body); }
+
+#work .work-image img {
+  position: absolute;
+  max-width: none;
+  transition: scale .5s cubic-bezier(.2,.7,.3,1);
+}
+
+#work .work-card {
+  background: linear-gradient(140deg, #769aff, #294cff 68%, #1331b3);
+}
+
+#work .work-card img,
+#work .work-run img:last-child {
+  box-sizing: border-box;
+  border: 1cqw solid #161616;
+  border-radius: 4cqw;
+  box-shadow: 0 0 0 .2cqw #999, 1cqw 3cqw 6cqw #0005;
+}
+
+#work .work-card img {
+  width: 38%;
+  height: auto;
+  top: 10%;
+  left: 31%;
+  transform: rotate(-10deg);
+}
+
+#work .work-run img:first-child {
+  width: 142%;
+  height: 103%;
+  object-fit: cover;
+  right: 0;
+  filter: brightness(.84);
+}
+
+#work .work-run img:last-child {
+  width: 30%;
+  height: 84%;
+  top: 8%;
+  left: 10%;
+  object-fit: cover;
+  object-position: left;
+}
+
+#work .work-engine img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(.55px);
+  transform: scale(1.01);
+}
+
+#work .work-maze {
+  background: #cfefa9;
+}
+
+#work .work-maze::before {
+  content: "";
+  position: absolute;
+  inset: 9% 14.64% 10%;
+  background: linear-gradient(90deg, #25272a 50%, #48484d 50%);
+  clip-path: polygon(50% 0, 100% 45%, 100% 55%, 50% 100%, 0 55%, 0 45%);
+}
+
+#work .work-maze img {
+  width: 50%;
+  height: 75%;
+  top: 9%;
+  left: 25%;
+  transform: scaleY(.69) rotate(45deg);
+  box-shadow: 7cqw 7cqw 5cqw #26362252;
+}
+
+#work h3 {
+  font-size: clamp(1.25rem, 1.05rem + .6vw, 1.75rem);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -.035em;
+  margin: .7em 0 .2em;
+}
+
+#work .work-link h3::after {
+  content: "";
+  float: right;
+  width: 1em;
+  height: 1em;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171816' stroke-width='1.7'%3E%3Cpath d='M5 19 19 5M5 5h14v14'/%3E%3C/svg%3E");
+}
+
+#work .work-link p {
+  color: #60615d;
+  font-size: var(--text-caption);
+  margin: 0;
+}
+
+#work .work-link:is(:hover,:focus-visible) h3,
+#work .work-detail a {
+  color: #294cff;
+}
+
+html:has(#work dialog[open]) { overflow: hidden; }
+
+#work dialog {
+  width: min(92vw, 720px);
+  max-height: 90dvh;
+  box-sizing: border-box;
+  margin: auto;
+  padding: clamp(20px, 4vw, 42px);
+  border: none;
+  border-radius: 16px;
+  color: #171816;
+  background: #f8f8f5;
+  overscroll-behavior: contain;
+}
+
+#work dialog::backdrop { background: #101116ad; }
+
+#work dialog form {
+  float: right;
+  position: sticky;
+  top: 0;
+  margin-left: 10px;
+}
+
+#work dialog button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #171816;
+  color: white;
+  cursor: pointer;
+  font: 28px/1 Arial, sans-serif;
+  border: none;
+  border-radius: 50%;
+}
+
+#work dialog button:hover { background: #294cff; }
+#work dialog h3 { margin: 0; padding: 6px 0; }
+#work .work-detail { clear: both; line-height: 1.65; font-size: var(--text-body); }
+#work .work-detail p { margin: 1em 0; }
+#work .work-detail strong { display: block; font-size: var(--text-caption); line-height: 1.6; }
+#work .case-section {
+  border-top: 1px solid var(--line);
+  margin-top: 28px;
+  padding-top: 24px;
+}
+#work .case-section h4 {
+  margin: 0 44px 12px 0;
+  font-size: clamp(1.25rem, 1.1rem + .55vw, 1.625rem);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.25;
+}
+#work .case-section p { margin: 12px 0 0; color: #41423e; }
+#work .work-detail img {
+  display: block;
+  max-height: 54vh;
+  width: 100%;
+  object-fit: contain;
+  margin: 22px auto 12px;
+}
+
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  #work .work-link:hover :not(.work-maze) > img { scale: 1.045; }
+  #work .work-maze img { transition: translate .3s; }
+  #work .work-link:hover .work-maze img { translate: 0 -4%; }
+}
+
+@media (max-width: 700px) {
+  #work .work-grid { grid-template-columns: 1fr; }
+}
